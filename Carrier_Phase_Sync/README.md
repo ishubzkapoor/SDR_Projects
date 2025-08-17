@@ -26,23 +26,23 @@ The basic Flowgraph is based on this idea here.
 
 When there's a carrier phase offset \( \theta_\Delta \) between the transmitter and receiver oscillators, the matched filter output becomes:
 $$
-\[
+
 z_I(mT_M) = a_I[m] \cos \theta_\Delta - a_Q[m] \sin \theta_\Delta
-\]
-\[
+
+
 z_Q(mT_M) = a_Q[m] \cos \theta_\Delta + a_I[m] \sin \theta_\Delta
-\]
+
 $$
 This represents a **2D rotation** of the symbol vector \( a[m] \) in the IQ plane by an angle \( \theta_\Delta \).
 
 In polar form:
 $$
-\[
+
 |z(mT_M)| = \sqrt{a_I^2[m] + a_Q^2[m]}
-\]
-\[
+
+
 \angle z(mT_M) = \angle a[m] + \theta_\Delta
-\]
+
 $$
 
 # Fundamental Problem of Synchronisation
@@ -54,9 +54,9 @@ At the receiver, the signal phase consists of two components:
 
 The matched filter output has the form:
 $$
-\[
+
 \angle z(mT_M) = \angle a[m] + \theta_\Delta
-\]
+
 $$
 This is problematic because:
 - \( \angle a[m] \) changes every symbol (e.g., QPSK: \(0^\circ, 90^\circ, 180^\circ, 270^\circ\))
@@ -66,9 +66,9 @@ This is problematic because:
 
 ### QPSK Signal Expression
 $$
-\[
+
 s(t) = \sum_m \sqrt{a_I^2[m] + a_Q^2[m]} \cdot p(t - mT_M) \cdot \sqrt{2} \cos\left(2\pi F_c t + \tan^{-1} \left( \frac{a_Q[m]}{a_I[m]} \right) \right)
-\]
+
 $$
 - Here, data is embedded in the **carrier phase**
 - Any mismatch in Tx/Rx oscillator phase appears as an additional constant offset \( \theta_\Delta \)
@@ -82,9 +82,9 @@ In QPSK, the phase of the signal can suddenly jump by:
 
 at each symbol boundary due to the modulating data. These abrupt phase changes are caused by:
 $$
-\[
+
 \tan^{-1} \left( \frac{a_Q[m]}{a_I[m]} \right)
-\]
+
 $$
 used in the QPSK signal expression.
 
